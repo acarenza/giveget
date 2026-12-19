@@ -20,7 +20,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Prepare the static website
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir _site
           cp index.html view*.webp _site/
           for n in {0..6}; do test -s "_site/view$n.webp"; done
