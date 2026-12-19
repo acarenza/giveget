@@ -1,0 +1,79 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GiveGet · The Window</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#372f33;background:#ffdcbb;font:16px Georgia,serif;text-align:center}canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:5%;right:5%}header{top:4vh;font-size:26px;letter-spacing:-1px}footer{bottom:4vh;color:ivory}button{font:15px Arial;color:inherit;background:none;border:0;cursor:pointer;padding:12px;display:inline-flex;align-items:center;gap:9px;border-radius:40px}button:hover{background:#ffffff30}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}b{display:flex;align-items:center;gap:10px;font-weight:400}b svg{width:34px;height:34px}main{padding:19svh 16px 0}small{font:600 11px Arial;letter-spacing:3px;text-transform:uppercase}h1{font:normal clamp(38px,min(6vw,8vh),88px)/1.05 Georgia;letter-spacing:-.047em;margin:24px auto 30px}i{font-weight:400}.pill{background:#392f33;color:#fff8ec;padding:15px 24px}.pill:hover{background:#594046}dialog{width:min(460px,92%);border:none;border-radius:24px;padding:26px;background:#fff8eb;color:inherit}dialog::backdrop{background:#261a2555;backdrop-filter:blur(6px)}textarea{width:100%;border:1px solid #dacbbd;background:transparent;border-radius:12px;padding:14px;font:18px/1.5 Georgia;resize:vertical}p{line-height:1.5}article{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #ddcbbb;padding:14px 0}article button{text-decoration:underline}header,main,footer{transition:opacity .7s}.quiet :is(header,main,footer){opacity:0;pointer-events:none}#back{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);color:white}[hidden]{display:none!important}@media(max-width:550px){header{font-size:23px}main{padding-top:20svh}footer{left:2%;right:2%}button{font-size:14px}h1{font-size:clamp(32px,9vw,44px)}}@media(max-height:550px){main{padding-top:14vh}h1{font-size:28px;margin:10px}header{top:1%}footer{bottom:1%}}
+
+#scene,.shade{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-1}
+.shade{background:linear-gradient(#ffefd588,transparent 59%,transparent 74%,#080d1bc9);transition:opacity .6s}
+.dark .shade{background:linear-gradient(#0c11256b,#090e2488 28%,transparent 65%,#050917a1)}
+.dark header,.dark main{color:#fffbef;text-shadow:0 1px 10px #0008}
+.dark .pill{background:#fff8ec;color:#302327}
+.quiet .shade{opacity:0}
+main{padding-top:14svh}h1{font-size:clamp(32px,min(5.3vw,7svh),78px);margin:16px auto 22px}
+body[data-view="6"] main{padding-top:37svh}
+body[data-view="6"] .shade{background:linear-gradient(transparent 23%,#09132996 48%,transparent 74%,#090e21ad)}
+@media(max-width:650px){h1{font-size:min(9vw,5svh)}main{padding-top:15svh}footer button{font-size:14px}}
+@media(max-height:550px){main,body[data-view="6"] main{padding-top:12svh}h1{font-size:7svh;margin:8px auto}.pill{padding:10px 18px}}
+@media(prefers-reduced-motion:no-preference){#scene{animation:appear .55s ease-out}@keyframes appear{from{opacity:.3}}}
+
+#composer{width:min(420px,94%);margin:auto;border-radius:24px;background:rgba(255,250,240,.79);backdrop-filter:blur(14px);border:1px solid #ffffffaa;color:#362e30;text-shadow:none;box-shadow:0 4px 22px #17112714;overflow:hidden}
+#composer:focus-within{background:#fffbf2f2;outline:2px solid #fff9}
+#composer textarea{display:block;padding:15px 21px;line-height:24px;font-size:18px;border:0;resize:none;outline:none;height:54px;transition:height .25s;color:inherit}
+#composer textarea::placeholder{color:#544b49;font-style:italic}
+#composer:focus-within textarea,#composer.filled textarea{height:clamp(82px,14svh,145px)}
+.actions{display:none;text-align:left;padding:0 15px 14px;gap:12px;align-items:center;font:12px/1.35 Arial}
+#composer:focus-within .actions,#composer.filled .actions{display:flex}
+#composer button{background:#392f33;color:white;white-space:nowrap;padding:12px;font-size:14px}
+#save:disabled{opacity:.54}
+output:not(:empty){display:inline-block;margin-top:10px;background:#fffbf2;color:#392f33;text-shadow:none;padding:10px 18px;border-radius:22px}
+@media(max-height:680px){main:focus-within{padding-top:12svh!important}main:focus-within h1{font-size:28px;margin:8px}body:has(main:focus-within) footer{position:relative;margin-top:16px;width:94%;bottom:auto}}
+</style>
+<img id="scene" src="view0.webp" alt="Amber light on a quiet lake"><div class="shade"></div>
+<header><b><svg viewBox="0 0 36 36"><path d="M2 24h32M7 28h22M13 32h10M9 24a9 9 0 0 1 18 0M18 3v7M8 6l3 6M1 14l5 3M28 6l-3 6M35 14l-5 3"/></svg>GiveGet</b><button onclick="journal()"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>My journal</button></header>
+<main><small>A moment to notice</small><h1 id="question">Where did the light<br><i>land today?</i></h1><div id="composer"><textarea rows="1" aria-label="Your thought" placeholder="Whatever comes to mind…" maxlength="30000"></textarea><div class="actions"><span>Saved in this browser only. Clearing site data erases entries.</span><button class="pill" id="save" disabled>Save to journal</button></div></div><output aria-live="polite"></output></main>
+<footer><button onclick="quiet(true)"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg>Just the view</button><button onclick="next()">Next window <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></footer>
+<button hidden id=back onclick="quiet(false)">Return</button>
+<dialog><h2></h2><section></section><button onclick="dlg.close()">Close</button></dialog>
+<script>
+const $=s=>document.querySelector(s),dlg=$('dialog'),box=$('section'),q=$('h1')
+let index=0
+const views=[
+['Amber light on a quiet lake',q.innerHTML,'50% 50%'],
+['Amber clouds above a low sun','When did you last<br><i>stop to look up?</i>','50% 100%',true],
+['Sailboats at rest','Where do you feel<br><i>completely at ease?</i>','50% 12%'],
+['A lone surfer walking along the shore','What makes you<br><i>lose track of time?</i>','82% 100%'],
+['A tree silhouetted above the lake','Where do you feel<br><i>most like yourself?</i>','45% 51%'],
+['Golden light through tall grass','What becomes visible<br><i>when you slow down?</i>','60% 50%',true],
+['Rocket trail over Mission Beach','What still fills you<br><i>with wonder?</i>','19% 20%',true],
+
+]
+function show(i){
+ index=i
+ const [alt,title,pos,dark]=views[i]
+ document.body.dataset.view=i
+ document.body.classList.toggle('dark',!!dark)
+ q.innerHTML=title
+ let img=$('#scene')
+ let fresh=new Image()
+ fresh.id='scene';fresh.alt=alt;fresh.style.objectPosition=pos
+ fresh.src='view'+i+'.webp'
+ img.replaceWith(fresh)
+}
+const input=$('textarea'),drafts=[],save=$('#save'),msg=$('output')
+function sync(){drafts[index]=input.value;save.disabled=!input.value.trim();$('#composer').classList.toggle('filled',!!input.value);msg.textContent=''}
+input.oninput=sync
+function next(){show((index+1)%views.length);input.value=drafts[index]||'';sync()}
+save.onclick=()=>{
+ if(!input.value.trim())return
+ try{
+ let note={title:q.innerText.replace(/\n/g,' '),text:input.value,date:new Date().toLocaleDateString()}
+ localStorage.setItem('giveget.notes',JSON.stringify([note,...entries()]))
+ input.value='';sync();save.blur();msg.textContent='Saved to your journal'
+ }catch{msg.textContent='Couldn’t save here. Copy your words before leaving.'}
+}
+function quiet(on){document.body.classList.toggle('quiet',on);for(let e of document.querySelectorAll('header,main,footer'))e.inert=on;$('#back').hidden=!on}
+function openBox(title){$('h2').textContent=title;box.replaceChildren();if(!dlg.open)dlg.showModal()}
+function entries(){return JSON.parse(localStorage.getItem('giveget.notes')||'[]')}
+function writeNote(){dlg.close();input.focus()}
+function journal(){openBox('My journal');let list;try{list=entries()}catch{box.textContent='Browser storage unavailable.';return}if(!list.length)box.innerHTML='<p>Your first thought will appear here.</p><button class=pill onclick="writeNote()">Write a thought</button>';list.forEach((n,i)=>{let e=document.createElement('article');e.innerHTML='<small></small><p></p><div></div><button>Delete</button>';e.children[0].textContent=n.date;e.children[1].textContent=n.title;e.children[2].textContent=n.text;e.lastChild.onclick=function(){if(this.textContent==='Delete')return this.textContent='Confirm deletion';list.splice(i,1);localStorage.setItem('giveget.notes',JSON.stringify(list));journal()};box.append(e)})}
+show(0)
+</script></html>
